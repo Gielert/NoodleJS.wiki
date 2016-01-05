@@ -2,10 +2,10 @@
 The client emits an event when a user or a channel changes.
 
 For now the client supports the following events:
-* ChannelChangeEvent
-* UserChangeEvent
-* ConnectEvent
-* TextMessageEvent
+* [ChannelChangeEvent](#ChannelChangeEvent)
+* [UserChangeEvent](#UserChangeEvent)
+* [ConnectEvent](#ConnectEvent)
+* [TextMessageEvent](#TextMessageEvent)
 
 Each event will receive an event object containing the event data. To get an idea of how it works for example when a user changes:
 ```javascript
