@@ -1,75 +1,40 @@
 # Events
-The client emits an event when a user or a channel changes.
+The client emits an event whenever something happens on the server.
 
-For now the client supports the following events:
-* [ChannelChangeEvent](#channelchangeevent)
-* [UserChangeEvent](#userchangeevent)
-* [ConnectEvent](#connectevent)
-* [TextMessageEvent](#textmessageevent)
+First of all, when the client received a sync from the server, the client will emit a **ready** event. This event contains the welcome message and the maximum bitrate.
 
-Each event will receive an event object containing the event data. To get an idea of how it works for example when a user changes:
-```javascript
-client.on('userChange', function(event) {
-    console.log(event.user.name + " has changed!");
+**Example**
+```js
+client.on('ready', info => {
+    console.log(info.welcomeMessage)
+    console.log(info.maximumBitrate)
+});
+```
+## Users
+When a user joins the server the client will emit a **userJoin** event. This event contains the user that joined the server.
+
+**Example**
+```js
+client.on('userJoin', user => {
+    console.log(user.name)
 });
 ```
 
-## ChannelChangeEvent
-When a channel change occurs you will receive an event object containing:
-* A changetype (event.type)
-* The channel that changes (event.channel)
-* A function to check what event has occured (event.has(...))
-* All types (event.changeTypes)
+Whenever a user changes (switches channel, mutes, etc...). The client emits a **userChange** event and will have two params. First the oldUser object and second the newUser object.
 
-The ChannelChangeEvent can have the following types:
-* ChannelChangeCreated
-* ChannelChangeRemoved
-* ChannelChangeMoved
-* ChannelChangeName
-* ChannelChangeLinks
-* ChannelChangeDescription
-* ChannelChangePosition
-* ChannelChangePermission
-
-To check wether an event has some sort of type:
-```javascript
-client.on('channelChange', function(event) {
-    if(event.has(event.changeTypes.ChannelChangeCreated)) {
-        //DO STUFF
-    }
+**Example**
+```js
+client.on('userChange', (oldUser, newUser) => {
+    console.log(oldUser.channel)
+    console.log(newUser.channel)
 });
 ```
 
-## UserChangeEvent
-When a user change occurs you will receive an event object containing:
-* The changetype (event.type)
-* The user that changes (event.user)
-* A function to check what event has occured (event.has(...)
-* All types (event.changeTypes)
+If a user decides to leave the server *:'(* the client will emit a userDisconnect event. This will contain the user that left *>:C* the server.
 
-The UserChangeEvent can have the following types:
-* UserChangeConnected
-* UserChangeDisconnected
-* UserChangeKicked
-* UserChangeBanned
-* UserChangeRegistered
-* UserChangeUnregistered
-* UserChangeName
-* UserChangeChannel
-* UserChangeComment
-* UserChangeAudio
-* UserChangeTexture
-* UserChangePrioritySpeaker
-* UserChangeRecording
-* UserChangeStats
-
-Checking what type of event you receive is the same as how you do it with channels.
-
-## TextMessageEvent
-When a textmessage is sent the TextMessageEvent will be triggered. You will receive an event object containing only a TextMessage object.
-
-## ConnectEvent
-When the client connects it wil receive some server data. The event object you receive when the client connects will contain:
-
-* Server maximum bitrate (event.maximumBitrate)
-* The welcome message (event.welcomeMessage)
+**Example**
+```js
+client.on('userDisconnect', user => {
+    user.ban() // This is not an actual function!!!
+})
+```
